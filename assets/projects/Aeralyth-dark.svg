@@ -1,74 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="892" height="292" viewBox="0 0 892 292" role="img" aria-label="Aeralyth, Ruby tier, 129,471 lines of code">
-<title>Aeralyth, Ruby tier, 129,471 lines of code</title>
-<style>
-.in{animation:fade-up .8s cubic-bezier(.2,.7,.2,1) backwards}
-@keyframes fade-up{from{opacity:0;transform:translateY(10px)}}
-.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes grow{from{transform:scaleX(0)}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
-@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
-
-.draw{animation:draw 2s cubic-bezier(.4,0,.2,1) .4s backwards}
-@keyframes draw{from{stroke-dashoffset:1}}
-.late{animation:fade 1s 1.6s backwards}
-@keyframes fade{from{opacity:0}}
-.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) .15s backwards}
-@keyframes pop{from{transform:scale(0) rotate(-25deg);opacity:0}}
-.glint{animation:glint 3.5s ease-in-out 1.2s infinite}
-@keyframes glint{0%{transform:translateX(0)}35%,100%{transform:translateX(40px)}}
-.sparkle{transform-box:fill-box;transform-origin:center;animation:sparkle 2.4s ease-in-out infinite}
-@keyframes sparkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
-.breathe{animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="280" viewBox="0 0 452 280" role="img" aria-label="Aeralyth, 130,569 lines of code">
+<title>Aeralyth, 130,569 lines of code</title>
+<style>.in{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes in{from{opacity:0;transform:translateY(5px)}}.fade{animation:fade .6s ease-out backwards}@keyframes fade{from{opacity:0}}.grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes grow{from{transform:scaleX(0)}}.rise{transform-box:fill-box;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}@keyframes rise{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g transform="translate(6 6)">
-<rect x="0.5" y="0.5" width="879" height="279" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="0.5" y="0.5" width="439" height="267" rx="8" fill="#000000" stroke="#ffffff" stroke-opacity="0.2"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="scale(880 392)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff4d6d" stop-opacity=".2"/><stop offset=".6" stop-color="#ff4d6d" stop-opacity="0"/></radialGradient>
-<rect class="breathe" x="1" y="1" width="878" height="278" rx="11" fill="url(#glow)"/>
-<linearGradient id="tint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d" stop-opacity=".9"/><stop offset=".5" stop-color="#ff4d6d" stop-opacity="0"/></linearGradient>
-<rect x=".5" y=".5" width="879" height="279" rx="12" fill="none" stroke="url(#tint)"/>
-<linearGradient id="sweep" x1="0" x2="1"><stop offset=".3" stop-color="#b3123a" stop-opacity="0"/><stop offset=".5" stop-color="#ff4d6d"/><stop offset=".55" stop-color="#ff9bb0"/><stop offset=".75" stop-color="#ff4d6d" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="5s" repeatCount="indefinite"/></linearGradient>
-<rect class="motion" x="1" y="1" width="878" height="278" rx="11.5" fill="none" stroke="url(#sweep)" stroke-width="1.5"/>
-<clipPath id="emblem-shape"><path transform="translate(24 26) scale(0.916667)" d="M6 3h12l4 6-10 13L2 9z"/></clipPath>
-<g clip-path="url(#emblem-shape)"><polygon class="glint" points="8,48 15,26 20,26 13,48" fill="#fff" fill-opacity=".75"/></g>
-<g transform="translate(48 25) scale(1)"><path class="sparkle" d="M0 -4L1 -1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#ff9bb0" style="animation-delay:0.00s"/></g>
-<g transform="translate(21 49) scale(0.7)"><path class="sparkle" d="M0 -4L1 -1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#ff9bb0" style="animation-delay:0.80s"/></g>
-<g transform="translate(28 22) scale(0.55)"><path class="sparkle" d="M0 -4L1 -1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#ff9bb0" style="animation-delay:1.60s"/></g>
-<g class="pop"><linearGradient id="emblem0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9bb0"/><stop offset=".55" stop-color="#ff4d6d"/><stop offset="1" stop-color="#b3123a"/></linearGradient><g transform="translate(24 26) scale(0.916667)"><path d="M6 3h12l4 6-10 13L2 9z" fill="url(#emblem0)"/><path d="M2 9h20M6 3l3 6 3-6 3 6 3-6M9 9l3 13 3-13" stroke="#fff" stroke-opacity=".5" stroke-width=".8" fill="none" stroke-linejoin="round"/></g></g>
-<text x="54" y="43" font-size="17" font-weight="600" fill="#58a6ff">Aeralyth</text>
-<g class="in" style="animation-delay:0.30s"><rect x="129" y="28" width="41" height="20" rx="10" fill="#ff4d6d" fill-opacity=".1" stroke="#ff4d6d" stroke-opacity=".5"/><text x="136" y="42" font-size="11" font-weight="600" fill="#ff4d6d">Ruby</text></g>
-<rect x="806" y="28" width="50" height="20" rx="10" fill="none" stroke="#3fb950"/>
-<circle class="pulse" cx="817" cy="38" r="3" fill="#3fb950"/><circle cx="817" cy="38" r="3" fill="#3fb950"/>
-<text x="824" y="42" font-size="11" font-weight="600" fill="#3fb950">Live</text>
-<text class="in" style="animation-delay:0.10s" x="24" y="74" font-size="13" fill="#e6edf3">A modern self-hostable cloud platform focused on performance, security, and simplicity.</text>
-<g class="in" style="animation-delay:0.20s"><text x="24" y="126" font-size="18" font-weight="700" fill="#e6edf3">129,471 <tspan font-size="12" font-weight="400" fill="#8b949e">lines</tspan></text><text x="856" y="126" font-size="11" text-anchor="end" fill="#8b949e">Top tier</text></g>
-<linearGradient id="progress"><stop offset="0" stop-color="#b3123a"/><stop offset=".6" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ff9bb0"/></linearGradient><rect x="24" y="134" width="832" height="4" rx="2" fill="#30363d"/><rect class="grow" style="animation-delay:0.40s" x="24" y="134" width="832.0" height="4" rx="2" fill="url(#progress)"/>
-<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a371f7" stop-opacity=".3"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></linearGradient>
-<text class="in" style="animation-delay:0.20s" x="856" y="158" font-size="11" text-anchor="end" fill="#8b949e">172 commits in 6 months</text>
-<path class="late" d="M24.0 195.0 C29.5 195.2 46.2 195.8 57.3 196.0 C68.4 196.0 79.5 196.0 90.6 196.0 C101.7 194.4 112.7 187.1 123.8 186.3 C134.9 185.5 146.0 189.6 157.1 191.2 C168.2 192.8 179.3 195.2 190.4 196.0 C201.5 196.0 212.6 196.0 223.7 196.0 C234.8 195.2 245.9 195.8 257.0 191.2 C268.1 186.5 279.1 171.4 290.2 168.0 C301.3 168.0 312.4 168.0 323.5 170.9 C334.6 174.1 345.7 183.3 356.8 187.3 C367.9 191.3 379.0 194.9 390.1 195.0 C401.2 195.2 412.3 188.1 423.4 188.3 C434.5 188.4 445.5 194.7 456.6 196.0 C467.7 196.0 478.8 196.0 489.9 196.0 C501.0 196.0 512.1 196.0 523.2 196.0 C534.3 196.0 545.4 196.0 556.5 196.0 C567.6 195.4 578.7 192.1 589.8 192.1 C600.9 192.1 611.9 196.0 623.0 196.0 C634.1 193.3 645.2 175.9 656.3 175.7 C667.4 175.6 678.5 195.8 689.6 195.0 C700.7 194.2 711.8 173.6 722.9 170.9 C734.0 168.2 745.1 174.9 756.2 178.6 C767.3 182.3 778.3 190.7 789.4 193.1 C800.5 195.5 811.6 192.9 822.7 193.1 C833.8 193.3 850.5 193.9 856.0 194.1 L856.0 196 L24 196Z" fill="url(#area)"/>
-<path class="draw" d="M24.0 195.0 C29.5 195.2 46.2 195.8 57.3 196.0 C68.4 196.0 79.5 196.0 90.6 196.0 C101.7 194.4 112.7 187.1 123.8 186.3 C134.9 185.5 146.0 189.6 157.1 191.2 C168.2 192.8 179.3 195.2 190.4 196.0 C201.5 196.0 212.6 196.0 223.7 196.0 C234.8 195.2 245.9 195.8 257.0 191.2 C268.1 186.5 279.1 171.4 290.2 168.0 C301.3 168.0 312.4 168.0 323.5 170.9 C334.6 174.1 345.7 183.3 356.8 187.3 C367.9 191.3 379.0 194.9 390.1 195.0 C401.2 195.2 412.3 188.1 423.4 188.3 C434.5 188.4 445.5 194.7 456.6 196.0 C467.7 196.0 478.8 196.0 489.9 196.0 C501.0 196.0 512.1 196.0 523.2 196.0 C534.3 196.0 545.4 196.0 556.5 196.0 C567.6 195.4 578.7 192.1 589.8 192.1 C600.9 192.1 611.9 196.0 623.0 196.0 C634.1 193.3 645.2 175.9 656.3 175.7 C667.4 175.6 678.5 195.8 689.6 195.0 C700.7 194.2 711.8 173.6 722.9 170.9 C734.0 168.2 745.1 174.9 756.2 178.6 C767.3 182.3 778.3 190.7 789.4 193.1 C800.5 195.5 811.6 192.9 822.7 193.1 C833.8 193.3 850.5 193.9 856.0 194.1" pathLength="1" stroke-dasharray="1" fill="none" stroke="#a371f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<g class="late"><circle class="pulse" cx="856" cy="194.1" r="3.5" fill="#a371f7"/><circle cx="856" cy="194.1" r="3.5" fill="#a371f7"/></g>
-<clipPath id="bar210"><rect x="24" y="210" width="832" height="8" rx="4"/></clipPath>
-<g clip-path="url(#bar210)"><rect x="24" y="210" width="832" height="8" fill="#30363d"/>
+<g class="in">
+<text x="24" y="46" font-size="18" fill="#ffffff" font-weight="700">Aeralyth</text>
+<text x="24" y="72" font-size="13" fill="#ffffff" fill-opacity="0.62">A modern self-hostable cloud platform focused on</text>
+<text x="24" y="91" font-size="13" fill="#ffffff" fill-opacity="0.62">performance, security, and simplicity.</text>
+</g>
+<rect class="rise" style="animation-delay:0.15s" x="24" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.16s" x="39.2" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.18s" x="54.4" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.20s" x="69.6" y="163" width="12.2" height="11" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.21s" x="84.8" y="168.5" width="12.2" height="5.5" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.22s" x="100" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.24s" x="115.2" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.26s" x="130.3" y="168.5" width="12.2" height="5.5" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.27s" x="145.5" y="142" width="12.2" height="32" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.29s" x="160.7" y="145.3" width="12.2" height="28.7" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.30s" x="175.9" y="164.1" width="12.2" height="9.9" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.31s" x="191.1" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.33s" x="206.3" y="165.2" width="12.2" height="8.8" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.34s" x="221.5" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.36s" x="236.7" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.38s" x="251.9" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.39s" x="267.1" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.41s" x="282.3" y="169.6" width="12.2" height="4.4" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.42s" x="297.5" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.43s" x="312.7" y="150.8" width="12.2" height="23.2" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.45s" x="327.8" y="172" width="12.2" height="2" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.46s" x="343" y="145.3" width="12.2" height="28.7" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.48s" x="358.2" y="154.1" width="12.2" height="19.9" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.49s" x="373.4" y="170.7" width="12.2" height="3.3" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.51s" x="388.6" y="170.7" width="12.2" height="3.3" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.53s" x="403.8" y="170.7" width="12.2" height="3.3" rx="1" fill="#ffffff" fill-opacity="1"/>
+<g class="in" style="animation-delay:0.08s">
+<text x="24" y="128" font-size="16" fill="#ffffff" font-weight="700">130,569 <tspan font-size="12" font-weight="400" fill-opacity="0.62">lines</tspan></text>
+<text x="416" y="128" font-size="12" fill="#ffffff" fill-opacity="0.62" text-anchor="end">173 commits in 6 months</text>
+</g>
 <g class="grow" style="animation-delay:0.30s">
-<rect x="24.0" y="210" width="358.9" height="8" fill="#3178c6"/>
-<rect x="382.4" y="210" width="323.6" height="8" fill="#F74C00"/>
-<rect x="705.5" y="210" width="77.5" height="8" fill="#336790"/>
-<rect x="782.5" y="210" width="74.0" height="8" fill="#8b949e"/>
+<rect x="24" y="192" width="166.3" height="6" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect x="192.3" y="192" width="149.9" height="6" rx="1" fill="#ffffff" fill-opacity="0.55"/>
+<rect x="344.2" y="192" width="35.7" height="6" rx="1" fill="#ffffff" fill-opacity="0.3"/>
+<rect x="381.9" y="192" width="34.1" height="6" rx="1" fill="#ffffff" fill-opacity="0.16"/>
 </g>
-</g>
-<g class="in" style="animation-delay:0.80s"><circle cx="28" cy="234" r="4" fill="#3178c6"/><text x="37" y="238" font-size="12" fill="#e6edf3">TypeScript <tspan fill="#8b949e">43%</tspan></text></g>
-<g class="in" style="animation-delay:0.88s"><circle cx="154.56799999999998" cy="234" r="4" fill="#F74C00"/><text x="163.56799999999998" y="238" font-size="12" fill="#e6edf3">Rust <tspan fill="#8b949e">39%</tspan></text></g>
-<g class="in" style="animation-delay:0.96s"><circle cx="240.216" cy="234" r="4" fill="#336790"/><text x="249.216" y="238" font-size="12" fill="#e6edf3">PLpgSQL <tspan fill="#8b949e">9%</tspan></text></g>
-<g class="in" style="animation-delay:1.04s"><circle cx="347.24800000000005" cy="234" r="4" fill="#8b949e"/><text x="356.24800000000005" y="238" font-size="12" fill="#e6edf3">Other <tspan fill="#8b949e">9%</tspan></text></g>
-<g class="in" style="animation-delay:0.90s">
-<path transform="translate(24 251) scale(0.875)" fill="#8b949e" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>
-<text x="43" y="262" font-size="12" fill="#8b949e">233 commits</text>
-<path transform="translate(140.048 251) scale(0.875)" fill="#8b949e" d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"/>
-<text x="159" y="262" font-size="12" fill="#8b949e">Dec 2026</text>
-<text x="856" y="262" font-size="12" text-anchor="end" fill="#58a6ff">cloud.admingod.ch</text>
-<path transform="translate(724.404 251) scale(0.875)" fill="#58a6ff" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/>
+<g class="in" style="animation-delay:0.35s">
+<rect x="24" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
+<text x="38" y="220" font-size="12" fill="#ffffff">TypeScript <tspan font-size="12" font-weight="400" fill-opacity="0.62">43%</tspan></text>
+<rect x="149.6" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.55"/>
+<text x="163.6" y="220" font-size="12" fill="#ffffff">Rust <tspan font-size="12" font-weight="400" fill-opacity="0.62">39%</tspan></text>
+<rect x="234.2" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.3"/>
+<text x="248.2" y="220" font-size="12" fill="#ffffff">PLpgSQL <tspan font-size="12" font-weight="400" fill-opacity="0.62">9%</tspan></text>
+<rect x="340.2" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.16"/>
+<text x="354.2" y="220" font-size="12" fill="#ffffff">Other <tspan font-size="12" font-weight="400" fill-opacity="0.62">9%</tspan></text>
+<path transform="translate(24 235) scale(0.875)" fill="#ffffff" fill-opacity="0.62" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>
+<text x="43" y="246" font-size="12" fill="#ffffff" fill-opacity="0.62">235 commits</text>
+<path transform="translate(138 235) scale(0.875)" fill="#ffffff" fill-opacity="0.62" d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"/>
+<text x="157" y="246" font-size="12" fill="#ffffff" fill-opacity="0.62">Dec 2026</text>
+<text x="416" y="246" font-size="12" fill="#ffffff" text-anchor="end">cloud.admingod.ch</text>
+<path transform="translate(288.8 235) scale(0.875)" fill="#ffffff" fill-opacity="1" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/>
 </g>
 </g>
 </g>

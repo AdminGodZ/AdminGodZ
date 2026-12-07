@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
 
-      # Counts each project's lines of code to rank it into a tier
+      # Counts each project's lines of code, to sort the projects by size
       - name: Install cloc
         run: sudo apt-get update -qq && sudo apt-get install -y -qq cloc
 
