@@ -2,8 +2,9 @@
 """Render the overview card (assets/cards/overview-*.svg) from the GitHub API.
 
 Counts commits, merged PRs, lines added, repos, and the top languages (weighted by
-how many lines you added in each repo). Needs a token in GH_TOKEN that can read
-your private repos, otherwise only public activity is counted.
+how many lines you added in each repo). The four numbers sit on the left, the languages
+are ranked on the right. Needs a token in GH_TOKEN that can read your private repos,
+otherwise only public activity is counted.
 """
 import json
 import os
@@ -12,19 +13,13 @@ import time
 import urllib.request
 from collections import Counter
 
-from cards import PAD, THEMES, card, delay, esc, icon, language_bar, language_color, legend, title, write
+from cards import MUTED, PAD, TABULAR, card, icon, palette, percent, rule, text, write
 
 API = "https://api.github.com"
 TOKEN = os.environ["GH_TOKEN"]
-WIDTH, HEIGHT = 880, 228
-
-# Each number rolls up like an odometer: a column of ROLL_STEPS copies of it, every digit one lower
-# than in the copy below, scrolls up until the real value is in view.
-ROLL_STEPS, ROLL_LINE = 12, 38
-CSS = """
-.roll{font-variant-numeric:tabular-nums;animation:roll 1.8s cubic-bezier(.12,.8,.18,1) backwards}
-@keyframes roll{from{transform:translateY(var(--from))}}
-"""
+WIDTH, HEIGHT = 880, 196
+SPLIT = 424  # x of the hairline between the numbers and the languages
+LANGUAGE_ROW = 24
 
 def request(path, body=None):
     req = urllib.request.Request(
@@ -63,10 +58,10 @@ def paginate(query, path, **variables):
 def collect_repos(login):
     """Repos you own, recently contributed to, or merged a PR into (forks skipped to avoid double counting).
 
-    Returns the repo names, the subset you own, and GitHub's colour for every language seen in them.
+    Returns the repo names and the subset you own.
     """
-    repos, owned_names, colors = {}, set(), {}
-    fields = "nameWithOwner isFork languages(first: 20) { nodes { name color } }"
+    repos, owned_names = {}, set()
+    fields = "nameWithOwner isFork"
     owned = f"""query($cursor: String) {{ viewer {{ repositories(first: 100, after: $cursor, ownerAffiliations: OWNER) {{
         pageInfo {{ hasNextPage endCursor }} nodes {{ {fields} }} }} }} }}"""
     contributed = f"""query($cursor: String) {{ viewer {{ repositoriesContributedTo(first: 100, after: $cursor,
@@ -75,20 +70,15 @@ def collect_repos(login):
     merged = f"""query($cursor: String, $q: String!) {{ search(query: $q, type: ISSUE, first: 100, after: $cursor) {{
         pageInfo {{ hasNextPage endCursor }} nodes {{ ... on PullRequest {{ repository {{ {fields} }} }} }} }} }}"""
 
-    def add(repo):
-        repos[repo["nameWithOwner"]] = repo["isFork"]
-        for language in repo["languages"]["nodes"]:
-            colors[language["name"]] = language["color"]
-
     for node in paginate(owned, ["viewer", "repositories"]):
-        add(node)
+        repos[node["nameWithOwner"]] = node["isFork"]
         owned_names.add(node["nameWithOwner"])
     for node in paginate(contributed, ["viewer", "repositoriesContributedTo"]):
-        add(node)
+        repos[node["nameWithOwner"]] = node["isFork"]
     for node in paginate(merged, ["search"], q=f"author:{login} is:pr is:merged"):
-        add(node["repository"])
+        repos[node["repository"]["nameWithOwner"]] = node["repository"]["isFork"]
     names = sorted(name for name, is_fork in repos.items() if not is_fork)
-    return names, [name for name in names if name in owned_names], colors
+    return names, [name for name in names if name in owned_names]
 
 
 def contributor_stats(repo, login):
@@ -115,43 +105,41 @@ def compact(n):
     return str(n)
 
 
-def odometer(value, x, y, start, uid):
-    """value in a clipped window, rolling up from lower digits to the real ones."""
-    rows = []
-    for k in range(ROLL_STEPS):
-        back = ROLL_STEPS - 1 - k  # how far this copy's digits are behind the real value
-        text = "".join(str((int(ch) - back) % 10) if ch.isdigit() else ch for ch in value)
-        rows.append(f'<text x="{x:.0f}" y="{y - back * ROLL_LINE}">{esc(text)}</text>')
-    travel = (ROLL_STEPS - 1) * ROLL_LINE
-    return (f'<clipPath id="roll{uid}"><rect x="{x:.0f}" y="{y - 30}" width="200" height="40"/></clipPath>'
-            f'<g clip-path="url(#roll{uid})"><g class="roll" style="--from:{travel}px;animation-delay:{start:.2f}s">'
-            + "".join(rows) + "</g></g>")
-
-
 def render(theme, metrics, langs):
-    t = THEMES[theme]
-    out = [f'<g class="in">{title("Overview", t)}</g>']
+    _, ink = palette(theme)
+    out = []
 
-    # One column per number: icon and label on top, the value large underneath, rolling up.
-    column = (WIDTH - 2 * PAD) / len(metrics)
+    # Left: the four numbers in a two-by-two grid, each large with its label underneath.
+    column = (SPLIT - PAD) / 2
     for i, (name, label, value) in enumerate(metrics):
-        x = PAD + i * column
-        out.append(f'<g class="in"{delay(0.1 + i * 0.1)}>{icon(name, x, 68, t["muted"])}'
-                   f'<text x="{x + 20:.0f}" y="80" font-size="13" fill="{t["muted"]}">{esc(label)}</text></g>')
-        out.append(f'<g font-size="30" font-weight="700" fill="{t["text"]}">{odometer(value, x, 118, 0.2 + i * 0.15, i)}</g>')
+        x, y = PAD + (i % 2) * column, 62 + (i // 2) * 80
+        out.append(text(x - 1, y, value, ink, 36, 800, extra=' letter-spacing="-1"' + TABULAR))
+        out.append(icon(name, x, y + 14, ink, 14, MUTED))
+        out.append(text(x + 21, y + 26, label, ink, 13, opacity=MUTED))
 
-    out.append(f'<line x1="{PAD}" y1="142" x2="{WIDTH - PAD}" y2="142" stroke="{t["border"]}"/>')
-    out.append(f'<text class="in"{delay(0.6)} x="{PAD}" y="170" font-size="13" fill="{t["muted"]}">Top languages</text>')
-    out += language_bar(langs, PAD, 182, WIDTH - 2 * PAD, t, height=10, start=0.7, sheen=True)
-    out += legend(langs, PAD, 214, t, size=13, start=1.0)
+    out.append(rule(SPLIT, PAD, SPLIT, HEIGHT - PAD, ink))
+
+    # Right: one row per language, its bar scaled against the largest share.
+    name_x, bar_x, right = SPLIT + PAD, SPLIT + PAD + 104, WIDTH - PAD
+    bar_width = right - 48 - bar_x
+    top = (HEIGHT - len(langs) * LANGUAGE_ROW) / 2
+    largest = max((share for _, share in langs), default=1)
+    for i, (name, share) in enumerate(langs):
+        y = top + i * LANGUAGE_ROW + LANGUAGE_ROW / 2
+        other = name == "Other"
+        out.append(text(name_x, y + 4.5, name, ink, 13, 400 if other else 600, MUTED if other else 1))
+        out.append(f'<rect x="{bar_x}" y="{y - 4:g}" width="{max(share / largest * bar_width, 2):.1f}" height="8" rx="1" '
+                   f'fill="{ink}" fill-opacity="{MUTED if other else 1:g}"/>')
+        out.append(text(right, y + 4.5, percent(share), ink, 13, opacity=MUTED, anchor="end", extra=TABULAR))
 
     label = ", ".join(f"{value} {label.lower()}" for _, label, value in metrics)
-    return card(WIDTH, HEIGHT, theme, out, f"Overview: {label}", CSS)
+    languages = ", ".join(f"{name} {percent(share)}" for name, share in langs)
+    return card(WIDTH, HEIGHT, theme, out, f"Overview: {label}. Top languages: {languages}")
 
 
 def main():
     login = graphql("{ viewer { login } }")["viewer"]["login"]
-    repos, owned_repos, colors = collect_repos(login)
+    repos, owned_repos = collect_repos(login)
 
     merged_prs = graphql(
         "query($q: String!) { search(query: $q, type: ISSUE, first: 1) { issueCount } }",
@@ -175,13 +163,10 @@ def main():
 
     # Top five languages, with the rest grouped into "Other".
     language_total = sum(languages.values()) or 1
-    langs = [
-        (name, language_color(name, colors.get(name)), weight / language_total)
-        for name, weight in languages.most_common(5)
-    ]
-    rest = 1 - sum(share for _, _, share in langs)
+    langs = [(name, weight / language_total) for name, weight in languages.most_common(5)]
+    rest = 1 - sum(share for _, share in langs)
     if rest >= 0.005:
-        langs.append(("Other", language_color("Other", None), rest))
+        langs.append(("Other", rest))
 
     metrics = [
         ("commit", "Commits", compact(total_commits)),
