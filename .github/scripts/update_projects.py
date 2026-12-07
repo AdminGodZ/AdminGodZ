@@ -3,7 +3,7 @@
 
 Repos are sorted by their lines of code. The ones with at least SHOWN_MIN_LINES are listed openly,
 the smaller ones sit in a collapsed section. Every card shows the repo's size, the last six months
-of commits as a bar per week, and its languages. Needs cloc installed to count lines.
+of commits as a bar per week rising from the baseline, and its languages. Needs cloc installed to count lines.
 """
 import json
 import os
@@ -17,8 +17,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
-from cards import (FONT, FULL, HALF, MARGIN, MUTED, PAD, RULE, card, ellipsize, icon, legend, num, palette,
-                   picture, share_bar, text, text_width, wrap, write)
+from cards import (FONT, FULL, HALF, MARGIN, MUTED, PAD, RULE, STYLE, card, ellipsize, enter, entering, icon, legend,
+                   num, palette, picture, share_bar, text, text_width, wrap, write)
 
 API = "https://api.github.com/graphql"
 TOKEN = os.environ["GH_TOKEN"]
@@ -111,7 +111,7 @@ def activity_bars(weeks, width, ink):
     out = []
     for i, count in enumerate(weeks):
         height = max(count / peak * (BARS_BOTTOM - BARS_TOP), 2)
-        out.append(f'<rect x="{num(PAD + i * span)}" y="{num(BARS_BOTTOM - height)}" width="{num(span - BAR_GAP)}" '
+        out.append(f'<rect{entering("rise", 0.15 + i * 0.015)} x="{num(PAD + i * span)}" y="{num(BARS_BOTTOM - height)}" width="{num(span - BAR_GAP)}" '
                    f'height="{num(height)}" rx="1" fill="{ink}" fill-opacity="{1 if count else RULE:g}"/>')
     return out
 
@@ -135,29 +135,31 @@ def render(repo, theme, weeks, wide):
     # Name, with a note on the right when the repo is archived.
     note = "Archived" if repo["isArchived"] else ""
     name = ellipsize(repo["name"], 18, width - 2 * PAD - (text_width(note, 12) + 12 if note else 0))
-    out = [text(PAD, 46, name, ink, 18, 700)]
+    head = [text(PAD, 46, name, ink, 18, 700)]
     if note:
-        out.append(text(right, 46, note, ink, 12, opacity=MUTED, anchor="end"))
+        head.append(text(right, 46, note, ink, 12, opacity=MUTED, anchor="end"))
 
     # Description, at most two lines (one is plenty on a wide card).
     description = repo["description"] or "No description"
     for i, line in enumerate(wrap(description, 13, width - 2 * PAD, 1 if wide else 2)):
-        out.append(text(PAD, 72 + i * 19, line, ink, 13, opacity=MUTED))
+        head.append(text(PAD, 72 + i * 19, line, ink, 13, opacity=MUTED))
+    out = enter(head)
 
     # Size on the left, recent activity on the right, then a bar per week when GitHub has them.
     if lines:
-        out.append(text(PAD, 128, f"{lines:,}", ink, 16, 700, tail=" lines", tail_size=12))
+        size = [text(PAD, 128, f"{lines:,}", ink, 16, 700, tail=" lines", tail_size=12)]
     else:
-        out.append(text(PAD, 128, "No code yet", ink, 12, opacity=MUTED))
+        size = [text(PAD, 128, "No code yet", ink, 12, opacity=MUTED)]
     if weeks:
         recent = sum(weeks)
         caption = f"{plural(recent, 'commit')} in 6 months" if recent else "No commits in 6 months"
-        out.append(text(right, 128, caption, ink, 12, opacity=MUTED, anchor="end"))
+        size.append(text(right, 128, caption, ink, 12, opacity=MUTED, anchor="end"))
         out += activity_bars(weeks, width, ink)
+    out += enter(size, 0.08)
 
     langs = languages(repo)
-    out += share_bar(langs, PAD, 192, width - 2 * PAD, ink)
-    out += legend(langs, PAD, 220, ink, right)
+    out += share_bar(langs, PAD, 192, width - 2 * PAD, ink, wait=0.3)
+    foot = legend(langs, PAD, 220, ink, right)
 
     # Footer: stars and forks only when there are any, commits, last update, homepage.
     commits = ((repo["defaultBranchRef"] or {}).get("target") or {}).get("history", {}).get("totalCount", 0)
@@ -171,14 +173,15 @@ def render(repo, theme, weeks, wide):
     items.append(("history", updated))
     x = PAD
     for name, label in items:
-        out.append(icon(name, x, 235, ink, 14, MUTED))
-        out.append(text(x + 19, 246, label, ink, 12, opacity=MUTED))
+        foot.append(icon(name, x, 235, ink, 14, MUTED))
+        foot.append(text(x + 19, 246, label, ink, 12, opacity=MUTED))
         x += 19 + text_width(label, 12) + 14
     if repo["homepageUrl"]:
         domain = re.sub(r"^https?://(www\.)?", "", repo["homepageUrl"]).rstrip("/")
-        out.append(text(right, 246, domain, ink, 12, anchor="end"))
+        foot.append(text(right, 246, domain, ink, 12, anchor="end"))
         # text_width errs wide, by about a tenth in most fonts: assume half of that so the icon never touches the text.
-        out.append(icon("link", right - text_width(domain, 12) / 1.05 - 20, 235, ink))
+        foot.append(icon("link", right - text_width(domain, 12) / 1.05 - 20, 235, ink))
+    out += enter(foot, 0.35)
 
     label = repo["name"] + (f", {lines:,} lines of code" if lines else "")
     return card(width, HEIGHT, theme, out, label)
@@ -192,9 +195,10 @@ def heading(theme, count):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="Projects"><title>Projects</title>',
+        STYLE,
         f'<g font-family="{FONT}">',
-        text(MARGIN, 36, "Projects", ink, 26, 800, extra=' letter-spacing="-0.5"'),
-        text(width - MARGIN, 36, detail, ink, 13, opacity=MUTED, anchor="end"),
+        *enter(text(MARGIN, 36, "Projects", ink, 26, 800, extra=' letter-spacing="-0.5"')),
+        *enter(text(width - MARGIN, 36, detail, ink, 13, opacity=MUTED, anchor="end"), 0.1),
         "</g></svg>",
     ]) + "\n"
 

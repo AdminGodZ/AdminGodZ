@@ -1,8 +1,8 @@
 """Drawing helpers shared by the README cards: the palette, icons, text layout and the card frame.
 
 Every card is drawn in one ink on one paper: white on black in dark mode, black on white in light.
-Hierarchy comes from size, weight and the ink's opacity, never from a second colour, and nothing
-moves. Each card is written twice, as <name>-dark.svg and <name>-light.svg, and shown through a
+Hierarchy comes from size, weight and the ink's opacity, never from a second colour. The only
+motion is a short entrance when a card loads. Each card is written twice, as <name>-dark.svg and <name>-light.svg, and shown through a
 <picture> element so GitHub picks the one matching the visitor's theme.
 """
 import functools
@@ -26,7 +26,38 @@ SHADES = (1, 0.55, 0.3, 0.16)
 # Keeps digits the same width, so numbers don't change length as they tick up.
 TABULAR = ' style="font-variant-numeric:tabular-nums"'
 
+# The entrance every card plays once when it loads, then never moves again. Skipped for visitors
+# who ask for reduced motion. Never put one of these classes on an element that has its own
+# transform attribute (an icon): the animation would replace it. Wrap it with enter() instead.
+#   in    fade in while rising a few pixels    grow  grow from the left edge
+#   fade  fade in                              rise  grow up from the bottom edge
+STYLE = (
+    "<style>"
+    ".in{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}"
+    "@keyframes in{from{opacity:0;transform:translateY(5px)}}"
+    ".fade{animation:fade .6s ease-out backwards}"
+    "@keyframes fade{from{opacity:0}}"
+    ".grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}"
+    "@keyframes grow{from{transform:scaleX(0)}}"
+    ".rise{transform-box:fill-box;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}"
+    "@keyframes rise{from{transform:scaleY(0)}}"
+    "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    "</style>"
+)
+
 esc = html.escape
+
+
+def entering(kind, wait=0.0):
+    """Attributes that make an element play the kind entrance (see STYLE), wait seconds after the card loads."""
+    return f' class="{kind}"' + (f' style="animation-delay:{wait:.2f}s"' if wait else "")
+
+
+def enter(elements, wait=0.0, kind="in"):
+    """elements (one or a list) in a group that plays an entrance together."""
+    if isinstance(elements, str):
+        elements = [elements]
+    return [f"<g{entering(kind, wait)}>", *elements, "</g>"]
 
 
 def palette(theme, invert=False):
@@ -131,8 +162,8 @@ def shade(i):
     return SHADES[min(i, len(SHADES) - 1)]
 
 
-def share_bar(parts, x, y, width, ink, height=6, gap=2):
-    """(name, share) parts as one bar, each segment a step lighter than the one before it.
+def share_bar(parts, x, y, width, ink, height=6, gap=2, wait=0.0):
+    """(name, share) parts as one bar, each segment a step lighter than the one before it, growing in from the left.
 
     Without any parts, an empty outline keeps the bar's place.
     """
@@ -145,7 +176,7 @@ def share_bar(parts, x, y, width, ink, height=6, gap=2):
         out.append(f'<rect x="{num(x)}" y="{y}" width="{num(segment)}" height="{height}" rx="1" fill="{ink}" '
                    f'fill-opacity="{shade(i):g}"/>')
         x += segment + gap
-    return out
+    return enter(out, wait, "grow")
 
 
 def legend(parts, x, y, ink, right, size=12):
@@ -163,10 +194,11 @@ def legend(parts, x, y, ink, right, size=12):
     return out
 
 
-def card(width, height, theme, body, label, invert=False):
+def card(width, height, theme, body, label, invert=False, css=""):
     """A card of the given inner size around body, as a complete SVG document.
 
     Normally paper with a hairline border; with invert, a solid block of ink drawn on in paper.
+    css adds the card's own rules to the shared STYLE.
     """
     paper, ink = palette(theme, invert)
     outer_w, outer_h = width + 2 * MARGIN, height + 2 * MARGIN
@@ -177,6 +209,7 @@ def card(width, height, theme, body, label, invert=False):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{outer_w}" height="{outer_h}" '
         f'viewBox="0 0 {outer_w} {outer_h}" role="img" aria-label="{esc(label)}">',
         f"<title>{esc(label)}</title>",
+        STYLE + (f"<style>{css}</style>" if css else ""),
         f'<g transform="translate({MARGIN} {MARGIN})">',
         frame,
         f'<g font-family="{FONT}">',

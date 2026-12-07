@@ -13,7 +13,7 @@ import time
 import urllib.request
 from collections import Counter
 
-from cards import MUTED, PAD, TABULAR, card, icon, palette, percent, rule, text, write
+from cards import MUTED, PAD, TABULAR, card, enter, entering, icon, palette, percent, rule, text, write
 
 API = "https://api.github.com"
 TOKEN = os.environ["GH_TOKEN"]
@@ -113,13 +113,15 @@ def render(theme, metrics, langs):
     column = (SPLIT - PAD) / 2
     for i, (name, label, value) in enumerate(metrics):
         x, y = PAD + (i % 2) * column, 62 + (i // 2) * 80
-        out.append(text(x - 1, y, value, ink, 36, 800, extra=' letter-spacing="-1"' + TABULAR))
-        out.append(icon(name, x, y + 14, ink, 14, MUTED))
-        out.append(text(x + 21, y + 26, label, ink, 13, opacity=MUTED))
+        out += enter([
+            text(x - 1, y, value, ink, 36, 800, extra=' letter-spacing="-1"' + TABULAR),
+            icon(name, x, y + 14, ink, 14, MUTED),
+            text(x + 21, y + 26, label, ink, 13, opacity=MUTED),
+        ], i * 0.07)
 
     out.append(rule(SPLIT, PAD, SPLIT, HEIGHT - PAD, ink))
 
-    # Right: one row per language, its bar scaled against the largest share.
+    # Right: one row per language, its bar scaled against the largest share and growing in from the left.
     name_x, bar_x, right = SPLIT + PAD, SPLIT + PAD + 104, WIDTH - PAD
     bar_width = right - 48 - bar_x
     top = (HEIGHT - len(langs) * LANGUAGE_ROW) / 2
@@ -127,10 +129,13 @@ def render(theme, metrics, langs):
     for i, (name, share) in enumerate(langs):
         y = top + i * LANGUAGE_ROW + LANGUAGE_ROW / 2
         other = name == "Other"
-        out.append(text(name_x, y + 4.5, name, ink, 13, 400 if other else 600, MUTED if other else 1))
-        out.append(f'<rect x="{bar_x}" y="{y - 4:g}" width="{max(share / largest * bar_width, 2):.1f}" height="8" rx="1" '
-                   f'fill="{ink}" fill-opacity="{MUTED if other else 1:g}"/>')
-        out.append(text(right, y + 4.5, percent(share), ink, 13, opacity=MUTED, anchor="end", extra=TABULAR))
+        wait = 0.15 + i * 0.06
+        out += enter([
+            text(name_x, y + 4.5, name, ink, 13, 400 if other else 600, MUTED if other else 1),
+            text(right, y + 4.5, percent(share), ink, 13, opacity=MUTED, anchor="end", extra=TABULAR),
+        ], wait, "fade")
+        out.append(f'<rect{entering("grow", wait)} x="{bar_x}" y="{y - 4:g}" width="{max(share / largest * bar_width, 2):.1f}" '
+                   f'height="8" rx="1" fill="{ink}" fill-opacity="{MUTED if other else 1:g}"/>')
 
     label = ", ".join(f"{value} {label.lower()}" for _, label, value in metrics)
     languages = ", ".join(f"{name} {percent(share)}" for name, share in langs)

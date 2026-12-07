@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Render the stack card (assets/cards/stack-*.svg). Edit STACK to change what it shows.
 
-One column per group, divided by hairlines, with every logo drawn in the card's ink.
+One column per group, divided by hairlines, with every logo drawn in the card's ink. The columns
+come in one after the other.
 """
-from cards import MUTED, PAD, card, icon, palette, rule, text, write
+from cards import MUTED, PAD, card, enter, icon, palette, rule, text, write
 
 # (name, icon in icons/) per group.
 STACK = {
@@ -36,11 +37,12 @@ def render(theme):
         x = PAD + i * column + (PAD if i else 0)
         if i:
             out.append(rule(PAD + i * column, PAD, PAD + i * column, height - PAD, ink))
-        out.append(text(x, LABEL_Y, group, ink, 13, opacity=MUTED))
+        column_items = [text(x, LABEL_Y, group, ink, 13, opacity=MUTED)]
         for j, (name, logo) in enumerate(items):
             y = FIRST_Y + j * ROW
-            out.append(icon(logo, x, y - 15, ink, 18))
-            out.append(text(x + 30, y, name, ink, 15, 600))
+            column_items.append(icon(logo, x, y - 15, ink, 18))
+            column_items.append(text(x + 30, y, name, ink, 15, 600))
+        out += enter(column_items, i * 0.08)
 
     label = "; ".join(f"{group}: {', '.join(name for name, _ in items)}" for group, items in STACK.items())
     return card(WIDTH, height, theme, out, f"Stack. {label}")

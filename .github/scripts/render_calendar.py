@@ -2,7 +2,7 @@
 """Render the contribution calendar card (assets/cards/calendar-*.svg) from the GitHub API.
 
 Last year's contributions as a heatmap, each day a square of ink that gets more solid the more
-you contributed, with the current and longest streak.
+you contributed, with the current and longest streak. The weeks fade in from left to right.
 """
 import json
 import os
@@ -10,7 +10,7 @@ import sys
 import urllib.request
 from datetime import date
 
-from cards import MUTED, PAD, card, num, palette, text, write
+from cards import MUTED, PAD, card, enter, num, palette, text, write
 
 TOKEN = os.environ["GH_TOKEN"]
 WIDTH, HEIGHT = 880, 228
@@ -70,10 +70,10 @@ def render(theme, calendar):
     right = WIDTH - PAD
 
     streak = f"{current}-day streak" if current else "No current streak"
-    out = [
+    out = enter([
         text(PAD, 44, f"{total:,} contributions", ink, 18, 700, tail=" in the last year", tail_size=14),
         text(right, 44, streak, ink, 14, 600, anchor="end", tail=f", best {longest}"),
-    ]
+    ])
 
     # Month names above the column holding the 1st, unless too close to the edge or the previous name.
     last = -3
@@ -84,9 +84,8 @@ def render(theme, calendar):
             last = c
 
     for c, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            level = LEVELS.index(day["contributionLevel"])
-            out.append(square(PAD + c * step, GRID_TOP + day["weekday"] * step, size, ink, level))
+        out += enter([square(PAD + c * step, GRID_TOP + day["weekday"] * step, size, ink, LEVELS.index(day["contributionLevel"]))
+                      for day in week["contributionDays"]], c * 0.012, "fade")
 
     # Key, bottom right: the squares from fewest to most contributions.
     key_y = GRID_TOP + 7 * step + 6
