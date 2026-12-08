@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="892" height="208" viewBox="0 0 892 208" role="img" aria-label="Overview: 1.4k commits, 535 prs merged, 3.3M lines pushed, 34 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 9%, C++ 8%, Shell 3%, Other 8%">
-<title>Overview: 1.4k commits, 535 prs merged, 3.3M lines pushed, 34 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 9%, C++ 8%, Shell 3%, Other 8%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="892" height="208" viewBox="0 0 892 208" role="img" aria-label="Overview: 1.4k commits, 539 prs merged, 3.3M lines pushed, 34 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 9%, C++ 8%, Shell 3%, Other 8%">
+<title>Overview: 1.4k commits, 539 prs merged, 3.3M lines pushed, 34 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 9%, C++ 8%, Shell 3%, Other 8%</title>
 <style>.in{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes in{from{opacity:0;transform:translateY(5px)}}.fade{animation:fade .6s ease-out backwards}@keyframes fade{from{opacity:0}}.grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes grow{from{transform:scaleX(0)}}.rise{transform-box:fill-box;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}@keyframes rise{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g transform="translate(6 6)">
 <rect x="0.5" y="0.5" width="879" height="195" rx="8" fill="#ffffff" stroke="#000000" stroke-opacity="0.2"/>
@@ -10,7 +10,7 @@
 <text x="45" y="88" font-size="13" fill="#000000" fill-opacity="0.62">Commits</text>
 </g>
 <g class="in" style="animation-delay:0.07s">
-<text x="223" y="62" font-size="36" fill="#000000" font-weight="800" letter-spacing="-1" style="font-variant-numeric:tabular-nums">535</text>
+<text x="223" y="62" font-size="36" fill="#000000" font-weight="800" letter-spacing="-1" style="font-variant-numeric:tabular-nums">539</text>
 <path transform="translate(224 76) scale(0.875)" fill="#000000" fill-opacity="0.62" d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/>
 <text x="245" y="88" font-size="13" fill="#000000" fill-opacity="0.62">PRs merged</text>
 </g>
@@ -34,27 +34,27 @@
 <text x="448" y="66.5" font-size="13" fill="#000000" font-weight="600">JavaScript</text>
 <text x="856" y="66.5" font-size="13" fill="#000000" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">23%</text>
 </g>
-<rect class="grow" style="animation-delay:0.21s" x="552" y="58" width="123.4" height="8" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="grow" style="animation-delay:0.21s" x="552" y="58" width="123.1" height="8" rx="1" fill="#000000" fill-opacity="1"/>
 <g class="fade" style="animation-delay:0.27s">
 <text x="448" y="90.5" font-size="13" fill="#000000" font-weight="600">Rust</text>
 <text x="856" y="90.5" font-size="13" fill="#000000" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">9%</text>
 </g>
-<rect class="grow" style="animation-delay:0.27s" x="552" y="82" width="45.5" height="8" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="grow" style="animation-delay:0.27s" x="552" y="82" width="45.0" height="8" rx="1" fill="#000000" fill-opacity="1"/>
 <g class="fade" style="animation-delay:0.33s">
 <text x="448" y="114.5" font-size="13" fill="#000000" font-weight="600">C++</text>
 <text x="856" y="114.5" font-size="13" fill="#000000" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">8%</text>
 </g>
-<rect class="grow" style="animation-delay:0.33s" x="552" y="106" width="40.5" height="8" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="grow" style="animation-delay:0.33s" x="552" y="106" width="40.1" height="8" rx="1" fill="#000000" fill-opacity="1"/>
 <g class="fade" style="animation-delay:0.39s">
 <text x="448" y="138.5" font-size="13" fill="#000000" font-weight="600">Shell</text>
 <text x="856" y="138.5" font-size="13" fill="#000000" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">3%</text>
 </g>
-<rect class="grow" style="animation-delay:0.39s" x="552" y="130" width="16.7" height="8" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="grow" style="animation-delay:0.39s" x="552" y="130" width="16.9" height="8" rx="1" fill="#000000" fill-opacity="1"/>
 <g class="fade" style="animation-delay:0.45s">
 <text x="448" y="162.5" font-size="13" fill="#000000" fill-opacity="0.62">Other</text>
 <text x="856" y="162.5" font-size="13" fill="#000000" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">8%</text>
 </g>
-<rect class="grow" style="animation-delay:0.45s" x="552" y="154" width="44.2" height="8" rx="1" fill="#000000" fill-opacity="0.62"/>
+<rect class="grow" style="animation-delay:0.45s" x="552" y="154" width="44.1" height="8" rx="1" fill="#000000" fill-opacity="0.62"/>
 </g>
 </g>
 </svg>

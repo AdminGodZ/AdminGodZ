@@ -40,16 +40,16 @@
 <text x="416" y="128" font-size="12" fill="#ffffff" fill-opacity="0.62" text-anchor="end">173 commits in 6 months</text>
 </g>
 <g class="grow" style="animation-delay:0.30s">
-<rect x="24" y="192" width="166.3" height="6" rx="1" fill="#ffffff" fill-opacity="1"/>
-<rect x="192.3" y="192" width="149.9" height="6" rx="1" fill="#ffffff" fill-opacity="0.55"/>
-<rect x="344.2" y="192" width="35.7" height="6" rx="1" fill="#ffffff" fill-opacity="0.3"/>
-<rect x="381.9" y="192" width="34.1" height="6" rx="1" fill="#ffffff" fill-opacity="0.16"/>
+<rect x="24" y="192" width="168" height="6" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect x="194" y="192" width="148.4" height="6" rx="1" fill="#ffffff" fill-opacity="0.55"/>
+<rect x="344.4" y="192" width="35.3" height="6" rx="1" fill="#ffffff" fill-opacity="0.3"/>
+<rect x="381.7" y="192" width="34.3" height="6" rx="1" fill="#ffffff" fill-opacity="0.16"/>
 </g>
 <g class="in" style="animation-delay:0.35s">
 <rect x="24" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
-<text x="38" y="220" font-size="12" fill="#ffffff">TypeScript <tspan font-size="12" font-weight="400" fill-opacity="0.62">43%</tspan></text>
+<text x="38" y="220" font-size="12" fill="#ffffff">TypeScript <tspan font-size="12" font-weight="400" fill-opacity="0.62">44%</tspan></text>
 <rect x="149.6" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.55"/>
-<text x="163.6" y="220" font-size="12" fill="#ffffff">Rust <tspan font-size="12" font-weight="400" fill-opacity="0.62">39%</tspan></text>
+<text x="163.6" y="220" font-size="12" fill="#ffffff">Rust <tspan font-size="12" font-weight="400" fill-opacity="0.62">38%</tspan></text>
 <rect x="234.2" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.3"/>
 <text x="248.2" y="220" font-size="12" fill="#ffffff">PLpgSQL <tspan font-size="12" font-weight="400" fill-opacity="0.62">9%</tspan></text>
 <rect x="340.2" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.16"/>
