@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="892" height="208" viewBox="0 0 892 208" role="img" aria-label="Overview: 1.4k commits, 592 prs merged, 3.3M lines pushed, 37 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 8%, C++ 7%, Shell 3%, Other 9%">
-<title>Overview: 1.4k commits, 592 prs merged, 3.3M lines pushed, 37 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 8%, C++ 7%, Shell 3%, Other 9%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="892" height="208" viewBox="0 0 892 208" role="img" aria-label="Overview: 1.4k commits, 592 prs merged, 3.3M lines pushed, 38 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 8%, C++ 7%, Shell 3%, Other 9%">
+<title>Overview: 1.4k commits, 592 prs merged, 3.3M lines pushed, 38 repositories. Top languages: TypeScript 49%, JavaScript 23%, Rust 8%, C++ 7%, Shell 3%, Other 9%</title>
 <style>.in{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes in{from{opacity:0;transform:translateY(5px)}}.fade{animation:fade .6s ease-out backwards}@keyframes fade{from{opacity:0}}.grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes grow{from{transform:scaleX(0)}}.rise{transform-box:fill-box;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}@keyframes rise{from{transform:scaleY(0)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g transform="translate(6 6)">
 <rect x="0.5" y="0.5" width="879" height="195" rx="8" fill="#ffffff" stroke="#000000" stroke-opacity="0.2"/>
@@ -20,7 +20,7 @@
 <text x="45" y="168" font-size="13" fill="#000000" fill-opacity="0.62">Lines pushed</text>
 </g>
 <g class="in" style="animation-delay:0.21s">
-<text x="223" y="142" font-size="36" fill="#000000" font-weight="800" letter-spacing="-1" style="font-variant-numeric:tabular-nums">37</text>
+<text x="223" y="142" font-size="36" fill="#000000" font-weight="800" letter-spacing="-1" style="font-variant-numeric:tabular-nums">38</text>
 <path transform="translate(224 156) scale(0.875)" fill="#000000" fill-opacity="0.62" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
 <text x="245" y="168" font-size="13" fill="#000000" fill-opacity="0.62">Repositories</text>
 </g>
