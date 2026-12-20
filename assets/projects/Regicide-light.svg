@@ -27,14 +27,14 @@
 <rect class="rise" style="animation-delay:0.38s" x="251.9" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
 <rect class="rise" style="animation-delay:0.39s" x="267.1" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
 <rect class="rise" style="animation-delay:0.41s" x="282.3" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
-<rect class="rise" style="animation-delay:0.42s" x="297.5" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
-<rect class="rise" style="animation-delay:0.43s" x="312.7" y="167.2" width="12.2" height="6.8" rx="1" fill="#000000" fill-opacity="1"/>
-<rect class="rise" style="animation-delay:0.45s" x="327.8" y="142" width="12.2" height="32" rx="1" fill="#000000" fill-opacity="1"/>
-<rect class="rise" style="animation-delay:0.46s" x="343" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="1"/>
-<rect class="rise" style="animation-delay:0.48s" x="358.2" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.42s" x="297.5" y="167.2" width="12.2" height="6.8" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.43s" x="312.7" y="142" width="12.2" height="32" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.45s" x="327.8" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.46s" x="343" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
+<rect class="rise" style="animation-delay:0.48s" x="358.2" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="1"/>
 <rect class="rise" style="animation-delay:0.49s" x="373.4" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="1"/>
-<rect class="rise" style="animation-delay:0.51s" x="388.6" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="1"/>
-<rect class="rise" style="animation-delay:0.53s" x="403.8" y="168.1" width="12.2" height="5.9" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.51s" x="388.6" y="168.1" width="12.2" height="5.9" rx="1" fill="#000000" fill-opacity="1"/>
+<rect class="rise" style="animation-delay:0.53s" x="403.8" y="172" width="12.2" height="2" rx="1" fill="#000000" fill-opacity="0.2"/>
 <g class="in" style="animation-delay:0.08s">
 <text x="24" y="128" font-size="16" fill="#000000" font-weight="700">27,860 <tspan font-size="12" font-weight="400" fill-opacity="0.62">lines</tspan></text>
 <text x="416" y="128" font-size="12" fill="#000000" fill-opacity="0.62" text-anchor="end">302 commits in 6 months</text>
