@@ -40,15 +40,15 @@
 <text x="416" y="128" font-size="12" fill="#ffffff" fill-opacity="0.62" text-anchor="end">55 commits in 6 months</text>
 </g>
 <g class="grow" style="animation-delay:0.30s">
-<rect x="24" y="192" width="371.9" height="6" rx="1" fill="#ffffff" fill-opacity="1"/>
-<rect x="397.9" y="192" width="9.4" height="6" rx="1" fill="#ffffff" fill-opacity="0.55"/>
-<rect x="409.2" y="192" width="6.8" height="6" rx="1" fill="#ffffff" fill-opacity="0.3"/>
+<rect x="24" y="192" width="366.2" height="6" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect x="392.2" y="192" width="14.5" height="6" rx="1" fill="#ffffff" fill-opacity="0.55"/>
+<rect x="408.7" y="192" width="7.3" height="6" rx="1" fill="#ffffff" fill-opacity="0.3"/>
 </g>
 <g class="in" style="animation-delay:0.35s">
 <rect x="24" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
-<text x="38" y="220" font-size="12" fill="#ffffff">C++ <tspan font-size="12" font-weight="400" fill-opacity="0.62">96%</tspan></text>
+<text x="38" y="220" font-size="12" fill="#ffffff">C++ <tspan font-size="12" font-weight="400" fill-opacity="0.62">94%</tspan></text>
 <rect x="104.7" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.55"/>
-<text x="118.7" y="220" font-size="12" fill="#ffffff">Rust <tspan font-size="12" font-weight="400" fill-opacity="0.62">2%</tspan></text>
+<text x="118.7" y="220" font-size="12" fill="#ffffff">Rust <tspan font-size="12" font-weight="400" fill-opacity="0.62">4%</tspan></text>
 <rect x="180.9" y="212" width="8" height="8" rx="1" fill="#ffffff" fill-opacity="0.3"/>
 <text x="194.9" y="220" font-size="12" fill="#ffffff">CMake <tspan font-size="12" font-weight="400" fill-opacity="0.62">2%</tspan></text>
 <path transform="translate(24 235) scale(0.875)" fill="#ffffff" fill-opacity="0.62" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>

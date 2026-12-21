@@ -44,12 +44,12 @@
 <text x="448" y="114.5" font-size="13" fill="#ffffff" font-weight="600">Rust</text>
 <text x="856" y="114.5" font-size="13" fill="#ffffff" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">8%</text>
 </g>
-<rect class="grow" style="animation-delay:0.33s" x="552" y="106" width="42.0" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="grow" style="animation-delay:0.33s" x="552" y="106" width="42.1" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
 <g class="fade" style="animation-delay:0.39s">
 <text x="448" y="138.5" font-size="13" fill="#ffffff" font-weight="600">Python</text>
 <text x="856" y="138.5" font-size="13" fill="#ffffff" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">3%</text>
 </g>
-<rect class="grow" style="animation-delay:0.39s" x="552" y="130" width="18.0" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
+<rect class="grow" style="animation-delay:0.39s" x="552" y="130" width="17.9" height="8" rx="1" fill="#ffffff" fill-opacity="1"/>
 <g class="fade" style="animation-delay:0.45s">
 <text x="448" y="162.5" font-size="13" fill="#ffffff" fill-opacity="0.62">Other</text>
 <text x="856" y="162.5" font-size="13" fill="#ffffff" fill-opacity="0.62" text-anchor="end" style="font-variant-numeric:tabular-nums">9%</text>
